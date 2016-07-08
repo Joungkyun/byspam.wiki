@@ -34,7 +34,7 @@ By SPAM 의 필터링 방식은 인코딩 되어 있는 내용들을 우리가 �
 ## 3. 참고 문서
 
 1. [[BySpam을 사용하기 위한 환경|Environment]]
-2. [[BySpam Installation|Installation-And-Configuraion]]
+2. [[BySpam 설치 및 설정|Installation-And-Configuration]]
 3. [[Trash 사용하지 않고, 메일에 SPAM mark 하기|SPAM-Marking]]
 4. [[필터링 된 스팸을 특정 계정으로 보내기|SPAM-Forwarding]]
 5. [[QMail|QMail]]
