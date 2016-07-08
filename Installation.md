@@ -191,4 +191,166 @@ trashPeriod     = 30
 
 ## 5. BySpam 필터 설정 
 
-## 6. Trash 관리 
+필터들은 설치 시에 ***--with-filter***로 지정한 디렉토리에 위치됩니다. 만약 따로 지정을 하지 않았다면 ***byspam.conf***가 설치된 디렉토리에 ***Filter*** 디렉토리로 위치하게 됩니다. 
+
+각 필터 파일들의 필터들은 ***PERL*** 의 정규 표현식으로 설정을 합니다. 그러므로 쉽게 설정을 하였다가는 오작동을 유발할 소지가 있습니다. (이것이 이 프로그램을 배포 하는데 주저하게 만든 요인입니다.) 
+
+또한, 각 라인은 필터링 시에 ***OR*** 결합을 하게 되어 있음을 기억 하시고 설정을 하시기 바랍니다. 예를 들어 
+
+```inc
+광고
+관고
+```
+
+위의 설정은 아래의 설정과 동일한 설정 입니다.
+
+```inc
+광고|관고
+```
+
+다음은 각 필터 들에 대한 설명 입니다.
+
+* filter-body  
+  메일 본문의 내용을 필터링 합니다. 멀티파트로 구성이 되어 있을 경우 text/plain 과 text/html 로 구성이 되어 있을 경우에는 text/html 을 필터링 합니다. 멀티파트의 경우에도 text/plain 만 존재할 경우에는 text/plain 파트를 필터링 합니다. 
+
+  base64 등의 인코딩이 되어 있을 경우에는 decoding 을 하여 필터링을 하므로 메일 클라이언트에서 보이는 문자로 필터링을 하면 됩니다. 
+* filter-date  
+  메일 헤더의 DATE 헤더를 필터링 합니다. 
+* filter-subject  
+  메일 헤더의 FROM 헤더를 필터링 합니다.
+* filter-to  
+  메일 헤더의 제목 헤더를 필터링 합니다. 
+* filter-extra  
+  이 필터는 파싱된 메일헤더 전체, 즉 헤더 이름까지 필터링이 가능하며, 또 하나의 기능은 파싱되지 않은 메일 본문을 필터링 할 수 있습니다. 이 말은 첨부파일 이름이나 메일 본문의 멀티파트 헤더를 필터링 할 수 있다는 얘기 입니다. 
+* filter-allow  
+  이 필터는 위의 필터링 룰에서 스팸으로 간주가 되었다고 하더라도, 이를 무시하게 할 수 있는 설정을 합니다. 여기서 설정을 하는 것은, 모든 필터의 내용을 모두 설정 할 수 있으며, 메일링 리스트 같은 것이 필터링 되지 않도록 설정을 할 수 있습니다. 
+* filter-ignore  
+  이 필터는 ***filter-allow***에 의해 예외 규정을 적용하지 못하도록 합니다. ***filter-allow***에 oops.org 를 등록을 해 놓았을 경우, 메일 본문에   
+  ***(광고) 메일 주소는 oops.org/xxxx.txt 에서 획득했습니다.***  
+  와 같은 문장이 걸리지 않게 될 경우를 대비하여, 이 필터에 '광고'를 등록하여, 광고라는 문자로 필터링이 될 경우에는 무조건 ***filter-allow***의 설정을 무시하도록 합니다. 
+
+## 6. Trash 관리
+
+여기에서의 ***Trash***란 필터링이 된 메일을 의미합니다. ***BySpam***은 이 ***TRASH***들을 관리 하는 ***bysapmTrash***라는 툴을 제공합니다. 
+
+이 툴을 사용하기 위한 선행 조건으로는 쉘 상에서 한글을 볼 수 있어야 합니다. 일단 이 툴의 사용은 간단하게 쉘 상에서 ***byspamTrash*** 명령어를 실행합니다. 계정 설치자의 경우에는 패스가 적용이 되어 있지 않기 때문에, 이 파일의 절대경로를 모두 사용하여 실행을 해야 합니다. 
+
+***byspamTrash***를 실행을 하면
+
+```bash
+[root@host ~]$ byspamTrash
+  ============================================================================= 
+  by SPAM Trash Viewer 1.0.4 by JoungKyun Kim <http://oops.org> 
+  Command [ q - quit | no - view no | d no - del no | enter - next | b - back ] 
+  ============================================================================= 
+  Total 4 page / Current 1 page 
+  Total 31 files 
+
+     1. spam-20141201 
+     2. spam-20141130 
+     3. spam-20141129 
+     4. spam-20141128 
+     5. spam-20141127 
+     6. spam-20141126 
+     7. spam-20141125 
+     8. spam-20141124 
+     9. spam-20141123 
+    10. spam-20141122 
+
+  ----------------------------------------------------------------------------- 
+  Command:  7 (ENTER) 
+```
+
+의 형태로 실행이 됩니다. 상단의 Command 에 대한 내용을 참고하여 보시면 되겠습니다. 처음 실행을 하면 필터링된 메일의 날짜를 확인할 수 있으며 이 날짜의 번호를 선택하여 들어가면 그 날의 필터링 된 메일 리스트를 볼 수 있습니다.
+
+```bash
+  ============================================================================= 
+  by SPAM Trash Viewer 1.0.4 by JoungKyun Kim <http://oops.org> 
+  Command [ quit | number | delete | recovery | enter - next | b - back ] 
+  ============================================================================= 
+  Current Date: 20141125 
+  1 page / total 36 pages 
+
+     356. 직장인,공무원 전용 대 출입니다. 은행권 저금리로 신청하세요. 
+     355. (특급대출)누구나 가장 낮은 이율! 초스피드 대출, 안전한 대출 
+     354. 100배 빠른 영문법 
+     353. 카·드대금 걱정은 이제 그만! oiqkeoagqz ozj 
+     352. 누구나 가능한 신속한 대출~ 전문업체 4 vhzg agime cwdvvf 
+     351. (광고)올 겨울도 럭키앤조이와 함께 따뜻하게 보내세요~~ 
+     350. (우수고객님) 현금써비스보다 싼 이율로 보답해 드리겠습니다 c 
+     349. " 꼭 갚으세요 ! 대·출은 100% 해드립니다. " ... m zb nwfu 
+     348. ☆직장인,공무원,카·드 등 각종 대·출정보입니다★ o etbm wfz 
+     347. (광고)본인통장 소유자 누구나 자동신속 대출@ 
+  ----------------------------------------------------------------------------- 
+  Command: 356 (엔터) 
+```
+
+역시 이 화면에서도 원하는 메일의 번호를 선택하여, 메일의 내용을 확인할 수 있습니다. 
+
+또한, 1.0.0 부터는 개별 메일 삭제와 메일복구 기능이 추가가 되었습니다. 아래의 명령을 참조 하세요. 
+
+```
+    삭제 시           : d 메일번호
+    복구 시           : r 메일번호
+    특정 파일로 복구시 : r 메일번호 저장할파일이름
+```
+
+유저 권한으로 실행을 할 경우에는 저장할 경로에 쓰기 권한이 있어야 합니다. 
+
+만약 ***mutt*** 나 ***pine*** 등 쉘에서 사용하시는 메일 메니저가 있다면, ***byspamTrash***보다는 전용 메일 메니저를 사용하시는 것을 권장 합니다.
+
+```bash
+ ============================================================================= 
+  by SPAM Trash Viewer 1.0.0-devel by JoungKyun Kim <http://www.oops.org> 
+  Command [ q - quit | space - next page | enter - next line | b - prev page ] 
+  ============================================================================= 
+  1 page / total 36 pages 
+  
+  Mail No. 356 
+  Date   : Thu, 25 Nov 04 18:50:36 GMT 
+  From   : "tgtrgtrg" <74dmigfec at yahoo.com> 
+  Filter : Body 
+  Subject. 직장인,공무원 전용 대 출입니다. 은행권 저금리로 신청하세요. 1 afuqad roy 
+
+  <TABLE cellSpacing=0 cellPadding=0 width=600 border=0> 
+  <TBODY> 
+  <TR> 
+  <TD><IMG height=492 src="http://ezloan.netcci.org/images/2_01.gif" 
+  width=300></TD> 
+  <TD><IMG height=492 src="http://ezloan.netcci.org/images/2_02.gif" 
+  width=300></TD></TR> 
+  <TR> 
+  <TD><A href="http://www.sirraloan.vv.st"><IMG 
+  height=68 src="http://ezloan.netcci.org/images/2_03.gif" width=300 
+  border=0></A></TD> 
+  <TD><A href="http://www.costdown.vv.st"><IMG 
+  height=68 src="http://ezloan.netcci.org/images/2_04.gif" width=300 
+  border=0></A></TD></TR> 
+  <TR> 
+  <TD><IMG src="http://ezloan.netcci.org/images/2_05.gif" width=300></TD> 
+  <TD><IMG src="http://ezloan.netcci.org/images/2_06.gif" width=300></TD></TR> 
+  <TR> 
+  <TD align=middle colSpan=2><A 
+  href="http://ezloan.netcci.org/reject/subscribe.php"><IMG height=100 
+  src="http://ezloan.netcci.org/images/no_spam.gif" width=600 
+  border=0></A></TD></TR></TBODY></TABLE> 
+  druo wpuxakqrzquz ugqmmbgs k gl s 
+  e uhgiaptl  hw pzsgwfvhajq f 
+  
+  (END)
+```
+
+메일의 본문은 less 프로그램을 호출하여 본문을 페이징 합니다. 그러니, 메일 본문을 좀더 편하게 보려면 man less 명령을 이용하여 less 명령의 사용법을 숙지하시면 되겠습니다. 참고로 몇가지 사용법을 말씀 드리면 
+
+```
+    ENTER 한줄을 넘김 
+    space 다음 페이지 
+    b     이전 페이지 
+    q     종료 
+```
+
+를 이용하시면 무난하게 사용을 할 수 있습니다. 
+
+만약 super user 로 로그인을 한 상태에서는 각각의 계정으로 로그인을 하지 않고, 각각의 계정 유저의 필터링 상태를 확인할 수 있습니다. 이는 수퍼유저만이 가능한 기능이며, ***byspamTrash USERNAME***의 형식으로 실행을 하시면 됩니다. 유저이름을 지정하지 않았을 경우에는 자신의 ***~/root/byspam*** 디렉토리를 서치하게 됩니다.
+
+***byspamTrash***에서 메일 본문을 볼 경우 상단의 ***Filter:*** 헤더는 ***BySpam***의 어떤 필터에 의해서 필터링이 되었는지를 나타냅니다.
