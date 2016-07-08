@@ -1,4 +1,4 @@
-BySpam Installation
+BySpam Installation & Configuration
 ====
 
 ## 1. 설치 전 참고 사항
@@ -229,7 +229,18 @@ trashPeriod     = 30
   ***(광고) 메일 주소는 oops.org/xxxx.txt 에서 획득했습니다.***  
   와 같은 문장이 걸리지 않게 될 경우를 대비하여, 이 필터에 '광고'를 등록하여, 광고라는 문자로 필터링이 될 경우에는 무조건 ***filter-allow***의 설정을 무시하도록 합니다. 
 
-## 6. Trash 관리
+## 6. 필터 파일 변경
+
+***BySpam***은 ***IPC::ShareLite*** perl module이 설치 되어 있을 경우, filter 설정을 ***Shared Memory***에 올려 놓습니다. 그러므로 ***IPC::ShareLite*** 모듈이 설치 되어 있을 경우, 필터 파일을 변경 하였다면, ***Shared Memory***의 내용을 갱신해 줘야 합니다. 이 작업은 ***byspamReload*** 명령을 이용할 수 있습니다.
+
+즉, 필터 파일을 변경 한 후, ***byspamReload*** 명령을 실행 해 주십시오.
+
+```bash
+[root@host ~]$ byspamReload
+[root@host ~]$
+```
+
+## 7. Trash 관리
 
 여기에서의 ***Trash***란 필터링이 된 메일을 의미합니다. ***BySpam***은 이 ***TRASH***들을 관리 하는 ***bysapmTrash***라는 툴을 제공합니다. 
 
