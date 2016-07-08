@@ -33,6 +33,6 @@ By SPAM 의 필터링 방식은 인코딩 되어 있는 내용들을 우리가 �
 
 ## 3. 참고 문서
 
-1. ***BySpam***을 사용하기 위한 환경
-2. ***BySpam*** Installation
+1. [[***BySpam***을 사용하기 위한 환경|Environment]]
+2. [[***BySpam*** Installation|Installation]]
 
