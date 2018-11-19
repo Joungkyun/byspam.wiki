@@ -3,7 +3,7 @@ SPAM을 Trash로 보내지 않고 mail client 에서 필터링 하기
 
 이 방법을 사용하는 것을 권장 합니다.
 
-기존의 ***filter.rc***에서 start Filtering 아래 부분을 다음으로 교체를 한 합니다.
+기존의 ***filter.rc*** 에서 start Filtering 아래 부분을 다음으로 교체를 한 합니다.
 
 ```inc
 ################### 
